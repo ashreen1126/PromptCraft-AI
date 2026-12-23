@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PromptCraft AI | Smart Prompt Generator</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background effects -->
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <a href="#" class="brand">
+            <div class="brand-icon">✦</div>
+            <span>PromptCraft<span class="brand-ai"> AI</span></span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#generator">Prompt Studio</a>
+            <a href="#features">Features</a>
+        </nav>
+
+        <div class="nav-status">
+            <span class="status-dot"></span>
+            AI System Online
+        </div>
+
+    </header>
+
+
+    <!-- Hero section -->
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-badge">
+                <span>✧</span> YOUR INTELLIGENT PROMPT COMPANION
+            </div>
+
+            <h1>
+                Turn Ideas Into
+                <span class="gradient-text">Powerful Prompts.</span>
+            </h1>
+
+            <p class="hero-description">
+                Stop struggling with what to ask AI.
+                Build structured, clear and powerful prompts
+                that unlock better answers.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#generator" class="primary-btn">
+                    Start Creating <span>↗</span>
+                </a>
+
+                <a href="#features" class="secondary-btn">
+                    Explore Features
+                </a>
+            </div>
+
+            <div class="hero-trust">
+                <span>✦</span>
+                Six intelligent components.
+                One powerful prompt.
+            </div>
+
+        </section>
+
+
+        <!-- Features -->
+        <section class="features-section" id="features">
+
+            <div class="section-heading">
+                <span class="eyebrow">WHY PROMPTCRAFT?</span>
+                <h2>Prompting, <span class="gradient-text">Reimagined.</span></h2>
+                <p>Everything you need to communicate better with AI.</p>
+            </div>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon purple">✦</div>
+                    <h3>Structured Prompts</h3>
+                    <p>Organise your ideas into six meaningful prompt components.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon blue">⚡</div>
+                    <h3>AI Powered</h3>
+                    <p>Connect your prompts with Gemini AI to generate intelligent responses.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon pink">↗</div>
+                    <h3>Easy Export</h3>
+                    <p>Copy your prompts and download your generated results.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Prompt generator -->
+        <section class="generator-section" id="generator">
+
+            <div class="section-heading">
+                <span class="eyebrow">YOUR CREATIVE WORKSPACE</span>
+                <h2>Build Your <span class="gradient-text">Perfect Prompt.</span></h2>
+                <p>Complete the six components below to create a powerful AI instruction.</p>
+            </div>
+
+
+            <div class="workspace">
+
+                <div class="workspace-top">
+
+                    <div>
+                        <div class="workspace-label">
+                            <span class="live-dot"></span>
+                            PROMPT BUILDER
+                        </div>
+                        <h3>Prompt Configuration</h3>
+                        <p>Give your AI the clarity it needs.</p>
+                    </div>
+
+                    <div class="step-count">
+                        <span>06</span> COMPONENTS
+                    </div>
+
+                </div>
+
+
+                <form id="promptForm">
+
+                    <div class="input-grid">
+
+                        <!-- Task -->
+                        <div class="input-card">
+                            <div class="input-card-heading">
+                                <div class="input-icon purple">01</div>
+                                <div>
+                                    <h3>Task</h3>
+                                    <span>What should AI do?</span>
+                                </div>
+                            </div>
+
+                            <textarea
+                                id="task"
+                                placeholder="Example: Explain Artificial Intelligence..."
+                                required></textarea>
+                        </div>
+
+
+                        <!-- Role -->
+                        <div class="input-card">
+                            <div class="input-card-heading">
+                                <div class="input-icon blue">02</div>
+                                <div>
+                                    <h3>Role</h3>
+                                    <span>Who should AI act as?</span>
+                                </div>
+                            </div>
+
+                            <textarea
+                                id="role"
+                                placeholder="Example: Act as an experienced AI teacher..."
+                                required></textarea>
+                        </div>
+
+
+                        <!-- Context -->
+                        <div class="input-card">
+                            <div class="input-card-heading">
+                                <div class="input-icon pink">03</div>
+                                <div>
+                                    <h3>Context</h3>
+                                    <span>What background matters?</span>
+                                </div>
+                            </div>
+
+                            <textarea
+                                id="context"
+                                placeholder="Example: I am a beginner engineering student..."
+                                required></textarea>
+                        </div>
+
+
+                        <!-- Constraints -->
+                        <div class="input-card">
+                            <div class="input-card-heading">
+                                <div class="input-icon orange">04</div>
+                                <div>
+                                    <h3>Constraints</h3>
+                                    <span>What rules should AI follow?</span>
+                                </div>
+                            </div>
+
+                            <textarea
+                                id="constraints"
+                                placeholder="Example: Use simple English and practical examples..."
+                                required></textarea>
+                        </div>
+
+
+                        <!-- Output Format -->
+                        <div class="input-card">
+                            <div class="input-card-heading">
+                                <div class="input-icon green">05</div>
+                                <div>
+                                    <h3>Output Format</h3>
+                                    <span>How should the answer look?</span>
+                                </div>
+                            </div>
+
+                            <textarea
+                                id="outputFormat"
+                                placeholder="Example: Use headings, bullet points and examples..."
+                                required></textarea>
+                        </div>
+
+
+                        <!-- Example -->
+                        <div class="input-card">
+                            <div class="input-card-heading">
+                                <div class="input-icon cyan">06</div>
+                                <div>
+                                    <h3>Example</h3>
+                                    <span>Show AI your expectations.</span>
+                                </div>
+                            </div>
+
+                            <textarea
+                                id="example"
+                                placeholder="Example: Explain AI using a real-life situation..."
+                                required></textarea>
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-footer">
+
+                        <button type="button" id="clearBtn" class="clear-btn">
+                            ↺ Clear All
+                        </button>
+
+                        <button type="submit" class="generate-btn">
+                            ✦ Generate My Prompt
+                            <span>→</span>
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- Generated prompt -->
+            <section id="resultSection" class="result-panel" hidden>
+
+                <div class="result-heading">
+                    <div>
+                        <span class="eyebrow">YOUR PROMPT IS READY</span>
+                        <h2>Generated <span class="gradient-text">Prompt</span></h2>
+                    </div>
+
+                    <div class="result-symbol">✧</div>
+                </div>
+
+                <div id="generatedPrompt" class="generated-prompt"></div>
+
+                <div class="result-actions">
+
+                    <button type="button" id="copyBtn" class="secondary-btn">
+                        ⧉ Copy Prompt
+                    </button>
+
+                    <button type="button" id="aiBtn" class="generate-btn">
+                        ✦ Generate AI Response
+                        <span>→</span>
+                    </button>
+
+                </div>
+
+
+                <!-- AI response -->
+                <section id="aiResult" class="ai-response-panel" hidden>
+
+                    <div class="ai-response-heading">
+                        <div>
+                            <span class="eyebrow">POWERED BY GOOGLE GEMINI</span>
+                            <h2>AI Generated Response</h2>
+                        </div>
+
+                        <div class="ai-orb">✦</div>
+                    </div>
+
+                    <div id="responseText" class="response-text">
+                        Your AI response will appear here.
+                    </div>
+
+                    <button type="button" id="downloadBtn" class="download-btn">
+                        ↓ Download Result
+                    </button>
+
+                </section>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <a href="#home" class="brand footer-brand">
+            <div class="brand-icon">✦</div>
+            <span>PromptCraft<span class="brand-ai"> AI</span></span>
+        </a>
+
+        <p>Craft better prompts. Discover better possibilities.</p>
+
+        <span class="footer-credit">
+            Built with creativity & AI technology.
+        </span>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
