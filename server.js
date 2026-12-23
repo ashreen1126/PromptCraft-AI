@@ -2,9 +2,30 @@
 import express from "express";
 import dotenv from "dotenv";
 import { GoogleGenAI } from "@google/genai";
+import { createHash } from "crypto";
 
 // Load environment variables
 dotenv.config();
+
+// Get and clean API key
+const apiKey = process.env.GEMINI_API_KEY?.trim();
+
+// Generate safe API key fingerprint
+const fingerprint = apiKey
+    ? createHash("sha256")
+        .update(apiKey)
+        .digest("hex")
+        .substring(0, 12)
+    : "MISSING";
+
+// Display safe diagnostics
+console.log("Gemini API Key Diagnostics:", {
+    exists: Boolean(apiKey),
+    prefix: apiKey ? apiKey.substring(0, 3) : "Missing",
+    length: apiKey ? apiKey.length : 0,
+    hasExtraSpaces: apiKey !== process.env.GEMINI_API_KEY,
+    fingerprint: fingerprint
+});
 
 // Create Express application
 const app = express();
@@ -46,17 +67,6 @@ app.post("/api/generate", async (req, res) => {
             });
         }
 
-        // Get and clean API key
-        const apiKey = process.env.GEMINI_API_KEY?.trim();
-
-        // Safe API key diagnostics
-        console.log("Gemini Key Diagnostics:", {
-            exists: Boolean(apiKey),
-            prefix: apiKey ? apiKey.substring(0, 3) : "Missing",
-            length: apiKey ? apiKey.length : 0,
-            hasExtraSpaces: apiKey !== process.env.GEMINI_API_KEY
-        });
-
         // Validate API key
         if (!apiKey) {
             console.error("Gemini API key is missing.");
@@ -82,6 +92,7 @@ app.post("/api/generate", async (req, res) => {
 
         const answer = result.text;
 
+        // Validate generated response
         if (!answer) {
             throw new Error("Gemini returned an empty response.");
         }
