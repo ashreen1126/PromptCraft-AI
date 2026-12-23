@@ -6,13 +6,11 @@ import { GoogleGenAI } from "@google/genai";
 // Load environment variables
 dotenv.config();
 
+// Create Express application
 const app = express();
-const PORT = 3000;
 
-// Initialize Gemini AI
-const ai = new GoogleGenAI({
-    apiKey: process.env.GEMINI_API_KEY
-});
+// Render port or local development port
+const PORT = Number(process.env.PORT) || 3000;
 
 // Middleware
 app.use(express.json({ limit: "100kb" }));
@@ -23,15 +21,25 @@ app.get("/", (req, res) => {
     res.sendFile("index.html", { root: "public" });
 });
 
+// Health check route
+app.get("/health", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "PromptCraft AI server is running."
+    });
+});
+
 // Gemini AI generation API
 app.post("/api/generate", async (req, res) => {
-
     try {
-
-        const { prompt } = req.body;
+        const { prompt } = req.body || {};
 
         // Validate prompt
-        if (!prompt || typeof prompt !== "string" || !prompt.trim()) {
+        if (
+            !prompt ||
+            typeof prompt !== "string" ||
+            !prompt.trim()
+        ) {
             return res.status(400).json({
                 success: false,
                 error: "Please provide a valid prompt."
@@ -40,18 +48,25 @@ app.post("/api/generate", async (req, res) => {
 
         // Validate API key
         if (!process.env.GEMINI_API_KEY) {
+            console.error("Gemini API key is missing.");
+
             return res.status(500).json({
                 success: false,
-                error: "Gemini API key is missing. Please check your .env file."
+                error: "Gemini API key is not configured."
             });
         }
 
         console.log("Generating AI response...");
 
-        // Send prompt to Gemini
+        // Initialize Gemini AI
+        const ai = new GoogleGenAI({
+            apiKey: process.env.GEMINI_API_KEY
+        });
+
+        // Generate response
         const result = await ai.models.generateContent({
             model: "gemini-3.5-flash-lite",
-            contents: prompt
+            contents: prompt.trim()
         });
 
         const answer = result.text;
@@ -62,23 +77,19 @@ app.post("/api/generate", async (req, res) => {
 
         console.log("AI response generated successfully!");
 
-        // Send response to frontend
-        return res.json({
+        return res.status(200).json({
             success: true,
             answer: answer
         });
 
     } catch (error) {
-
-        console.error("Gemini API Error:", error.message);
+        console.error("Gemini API Error:", error);
 
         return res.status(500).json({
             success: false,
-            error: error.message || "Unable to generate AI response."
+            error: "Unable to generate AI response. Please try again."
         });
-
     }
-
 });
 
 // Handle unknown API routes
@@ -89,14 +100,34 @@ app.use("/api", (req, res) => {
     });
 });
 
-// Start server
-app.listen(PORT, () => {
+// Handle invalid JSON and server errors
+app.use((err, req, res, next) => {
+    if (
+        err instanceof SyntaxError &&
+        err.status === 400 &&
+        "body" in err
+    ) {
+        return res.status(400).json({
+            success: false,
+            error: "Invalid JSON request."
+        });
+    }
 
+    console.error("Server Error:", err);
+
+    return res.status(500).json({
+        success: false,
+        error: "An unexpected server error occurred."
+    });
+});
+
+// Start server
+app.listen(PORT, "0.0.0.0", () => {
     console.log("------------------------------------");
     console.log("       PROMPTCRAFT AI STARTED");
     console.log("------------------------------------");
-    console.log(`Website: http://localhost:${PORT}`);
+    console.log(`Server running on port: ${PORT}`);
     console.log("Gemini AI integration configured.");
+    console.log("Health check: /health");
     console.log("------------------------------------");
-
 });
