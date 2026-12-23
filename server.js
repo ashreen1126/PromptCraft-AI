@@ -9,7 +9,7 @@ dotenv.config();
 // Create Express application
 const app = express();
 
-// Render port or local development port
+// Port configuration
 const PORT = Number(process.env.PORT) || 3000;
 
 // Middleware
@@ -46,8 +46,19 @@ app.post("/api/generate", async (req, res) => {
             });
         }
 
+        // Get and clean API key
+        const apiKey = process.env.GEMINI_API_KEY?.trim();
+
+        // Safe API key diagnostics
+        console.log("Gemini Key Diagnostics:", {
+            exists: Boolean(apiKey),
+            prefix: apiKey ? apiKey.substring(0, 3) : "Missing",
+            length: apiKey ? apiKey.length : 0,
+            hasExtraSpaces: apiKey !== process.env.GEMINI_API_KEY
+        });
+
         // Validate API key
-        if (!process.env.GEMINI_API_KEY) {
+        if (!apiKey) {
             console.error("Gemini API key is missing.");
 
             return res.status(500).json({
@@ -60,7 +71,7 @@ app.post("/api/generate", async (req, res) => {
 
         // Initialize Gemini AI
         const ai = new GoogleGenAI({
-            apiKey: process.env.GEMINI_API_KEY
+            apiKey: apiKey
         });
 
         // Generate response
@@ -83,7 +94,11 @@ app.post("/api/generate", async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Gemini API Error:", error);
+        console.error("Gemini API Error:", {
+            message: error.message,
+            status: error.status,
+            code: error.code
+        });
 
         return res.status(500).json({
             success: false,
@@ -113,7 +128,7 @@ app.use((err, req, res, next) => {
         });
     }
 
-    console.error("Server Error:", err);
+    console.error("Server Error:", err.message);
 
     return res.status(500).json({
         success: false,
